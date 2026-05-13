@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نظام سند لإدارة المصانع</title>
+    
+    <!-- PWA & Mobile Meta -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2D9C6A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="سند">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2619/2619245.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginOverlay" class="overlay">
+        <div class="login-card glass">
+            <div class="login-header">
+                <div class="logo-icon"><i class="fas fa-tree" id="loginLogo"></i></div>
+                <h2 id="loginTitle">سند لإدارة المصانع</h2>
+                <p id="loginSubtitle">سجل دخولك للبدء</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group" id="nameGroup" style="display: none;">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signupName" placeholder="الاسم الكامل">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="text" id="username" placeholder="البريد الإلكتروني" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="كلمة السر" required>
+                </div>
+                <button type="submit" class="btn-primary" id="loginBtn">دخول</button>
+                <p style="margin-top:1.5rem; font-size:0.9rem; color:var(--text-muted);">
+                    <span id="toggleText">ليس لديك حساب؟</span>
+                    <a href="#" id="toggleAuth" style="color:var(--primary); font-weight:700; text-decoration:none;">إنشاء حساب جديد</a>
+                </p>
+            </form>
+            <div id="loginError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container" id="appContent" style="display: none;">
+        <header class="main-header glass">
+            <div class="brand">
+                <div class="logo-icon-sm"><i class="fas fa-tree" id="headerLogo"></i></div>
+                <div class="brand-text">
+                    <h1 id="appBrandName">سند</h1>
+                    <span>إدارة مصنع الأخشاب</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="user-profile">
+                    <span id="userNameDisplay">أدمن</span>
+                    <button id="logoutBtn" class="btn-icon" title="تسجيل خروج"><i class="fas fa-power-off"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <div class="marquee-container glass">
+            <marquee id="marqueeText">مرحباً بكم في نظام سند لإدارة المصانع - نتمنى لكم يوماً سعيداً</marquee>
+        </div>
+
+        <main>
+            <!-- Stats Bar -->
+            <section class="stats-grid">
+                <div class="stat-card glass" id="statOrders">
+                    <div class="stat-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <div class="stat-info">
+                        <h3>الطلبات</h3>
+                        <div class="value">0</div>
+                    </div>
+                </div>
+                <div class="stat-card glass" id="statManufacturing">
+                    <div class="stat-icon"><i class="fas fa-industry"></i></div>
+                    <div class="stat-info">
+                        <h3>في التصنيع</h3>
+                        <div class="value">0</div>
+                    </div>
+                </div>
+                <div class="stat-card glass" id="statPurchases">
+                    <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="stat-info">
+                        <h3>المشتريات</h3>
+                        <div class="value">0</div>
+                    </div>
+                </div>
+                <div class="stat-card glass highlight" id="statFavs">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-info">
+                        <h3>المفضلة</h3>
+                        <div class="value">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Grid -->
+            <nav class="nav-grid">
+                <button class="nav-btn active" data-section="dashboard"><i class="fas fa-th-large"></i><span>لوحة التحكم</span></button>
+                <button class="nav-btn admin-only" data-section="users" style="display:none;"><i class="fas fa-users-cog"></i><span>المستخدمين</span></button>
+                <button class="nav-btn" data-section="orders"><i class="fas fa-file-invoice"></i><span>الطلبات</span></button>
+                <button class="nav-btn" data-section="design"><i class="fas fa-ruler-combined"></i><span>التصميم</span></button>
+                <button class="nav-btn" data-section="purchases"><i class="fas fa-truck-loading"></i><span>المشتريات</span></button>
+                <button class="nav-btn" data-section="manufacturing"><i class="fas fa-gears"></i><span>التصنيع</span></button>
+                <button class="nav-btn" data-section="installation"><i class="fas fa-hard-hat"></i><span>التركيب</span></button>
+                <button class="nav-btn admin-only" data-section="settings" style="display:none;"><i class="fas fa-cog"></i><span>الإعدادات</span></button>
+            </nav>
+
+            <!-- Dynamic Content Area -->
+            <div id="mainView" class="view-panel glass">
+                <!-- Content will be injected here -->
+                <div class="loader-container"><div class="loader"></div></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="auth.js?v=2"></script>
+    <script src="app.js?v=3"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('SW registration failed', err));
+            });
+        }
+    </script>
+</body>
+</html>

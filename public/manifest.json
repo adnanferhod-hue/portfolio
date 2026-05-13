@@ -1,0 +1,17 @@
+{
+  "name": "نظام سند لإدارة المصانع",
+  "short_name": "سند",
+  "description": "نظام متكامل لإدارة الطلبات والمشتريات والتركيب لمصنع سند للأخشاب",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2D9C6A",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2619/2619245.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
